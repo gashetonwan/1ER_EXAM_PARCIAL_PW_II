@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculo de Promedio de 5 Notas</title>
+</head>
+<body>
+
+    <h1>Sistema de Calculo de Promedio Escolar</h1>
+    <p>Ingrese las 5 notas del estudiante (valores de 0 a 20)</p>
+
+    <form id="formNotas">
+        <label for="nota1">Nota 1:</label>
+        <input type="number" id="nota1" step="any" min="0" max="20" required>
+        <br><br>
+
+        <label for="nota2">Nota 2:</label>
+        <input type="number" id="nota2" step="any" min="0" max="20" required>
+        <br><br>
+
+        <label for="nota3">Nota 3:</label>
+        <input type="number" id="nota3" step="any" min="0" max="20" required>
+        <br><br>
+
+        <label for="nota4">Nota 4:</label>
+        <input type="number" id="nota4" step="any" min="0" max="20" required>
+        <br><br>
+
+        <label for="nota5">Nota 5:</label>
+        <input type="number" id="nota5" step="any" min="0" max="20" required>
+        <br><br>
+
+        <button type="button" onclick="calcularPromedio()">Calcular Promedio</button>
+        <button type="reset" onclick="limpiarResultado()">Limpiar</button>
+    </form>
+
+    <div id="resultado" style="margin-top: 25px; font-size: 18px; font-weight: bold;"></div>
+
+    <script>
+        function calcularPromedio() {
+            let nota1 = parseFloat(document.getElementById('nota1').value);
+            let nota2 = parseFloat(document.getElementById('nota2').value);
+            let nota3 = parseFloat(document.getElementById('nota3').value);
+            let nota4 = parseFloat(document.getElementById('nota4').value);
+            let nota5 = parseFloat(document.getElementById('nota5').value);
+
+            if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4) || isNaN(nota5)) {
+                document.getElementById('resultado').innerHTML = 'Error: Por favor ingrese todas las 5 notas correctamente.';
+                return;
+            }
+
+            if (nota1 < 0 || nota1 > 20 || nota2 < 0 || nota2 > 20 || nota3 < 0 || nota3 > 20 || nota4 < 0 || nota4 > 20 || nota5 < 0 || nota5 > 20) {
+                document.getElementById('resultado').innerHTML = 'Error: Las notas deben estar entre 0 y 10.';
+                return;
+            }
+
+            let suma = nota1 + nota2 + nota3 + nota4 + nota5;
+            let promedio = suma / 5;
+            let promedioRedondeado = promedio.toFixed(2);
+
+            let estado = '';
+
+            if (promedio >= 18 && promedio <= 20) {
+                estado = 'Excelente';
+            } else if (promedio >= 14 && promedio < 18) {
+                estado = 'Bueno';
+            } else if (promedio >= 10 && promedio < 14) {
+                estado = 'Regular';
+            } else if (promedio >= 0 && promedio < 10) {
+                estado = 'Malo';
+            } else {
+                estado = 'Nota fuera de rango';
+            }
+
+            document.getElementById('resultado').innerHTML = 'Promedio final: ' + promedioRedondeado + '<br>Estado academico: ' + estado;
+        }
+
+        function limpiarResultado() {
+            document.getElementById('resultado').innerHTML = '';
+        }
+    </script>
+
+    <hr>
+    <footer>
+      <p>examen parcial 2</p>
+    </footer>
+
+</body>
+</html>
